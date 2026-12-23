@@ -1168,6 +1168,20 @@ section {
 }
 
 
+/* ===== NOTES & EXPLORATIONS SECTION ===== */
+#notes-explorations { max-width:1200px; width:calc(100% - 32px); margin:24px auto 0; padding:24px 20px; background:#141027; border:1px solid rgba(232,168,168,.15); border-radius:16px; scroll-margin-top:80px; }
+#notes-explorations h2 { font-size:1.5rem; font-weight:700; margin:0 0 8px; }
+#notes-explorations .notes-subtitle { color:#C8C2D5; font-size:.9rem; margin:0 0 20px; }
+#notes-explorations .notes-list { border-top:1px solid rgba(232,168,168,.22); }
+#notes-explorations .notes-entry { display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px solid rgba(232,168,168,.16); }
+#notes-explorations .notes-entry:last-child { border-bottom:0; padding-bottom:0; }
+#notes-explorations .notes-icon { display:grid; place-items:center; width:42px; height:42px; flex-shrink:0; border-radius:8px; background:#211B35; color:var(--coral-accent); font-size:1.15rem; }
+#notes-explorations .notes-text { flex:1; min-width:0; }
+#notes-explorations .notes-category { color:var(--coral-accent); font-size:.78rem; margin:0 0 3px; }
+#notes-explorations .notes-text h3 { font-size:1rem; line-height:1.4; font-weight:700; margin:0; overflow-wrap:anywhere; }
+#notes-explorations .notes-arrow { color:var(--coral-accent); font-size:.9rem; flex-shrink:0; }
+@media (max-width:768px) { #notes-explorations { margin-top:32px; padding:20px; } #notes-explorations .notes-entry { gap:12px; padding:18px 0; } #notes-explorations .notes-icon { width:34px; height:34px; } }
+
 /* ===== COMPACT CONTACT SECTION ===== */
 .contact-section {
   padding: 40px 0;
@@ -1444,6 +1458,19 @@ section {
   }
 }
 
+@media (max-width: 1199px) {
+  #header { background: #141414; padding: 0; z-index: 1030; }
+  #header > div { min-height: 64px; padding: 0 16px; }
+  #header .btn-getstarted { display: none; }
+  #header .logo { min-width: 0; }
+  #header .logo h1 { margin: 0; }
+  #header .navmenu { position: static; margin-left: auto; }
+  #header .mobile-nav-toggle { display: block; font-size: 1.9rem; cursor: pointer; color: var(--soft-white); }
+  #header .navmenu ul { display: none; position: absolute; top: 100%; right: 16px; left: 16px; width: auto; max-width: 360px; min-width: 0; margin: 0 0 0 auto; padding: 12px; flex-direction: column; gap: 4px; background: #141414; border: 1px solid rgba(232,168,168,.18); border-radius: 12px; box-shadow: var(--shadow); max-height: calc(100dvh - 80px); overflow-y: auto; }
+  #header .navmenu.nav-open ul { display: flex; }
+  #header .navmenu a { display: block; padding: 12px 16px; }
+}
+
 @media (max-width: 768px) {
 
   /* Keep hero full height, but move content lower on mobile */
@@ -1466,69 +1493,6 @@ section {
   
   .hero p {
     font-size: 1.2rem;
-  }
-
-
-  /* ==========================================================
-     MOBILE NAVIGATION MENU
-     Purpose: Controls the dropdown menu shown on phones/tablets
-     when the hamburger icon is tapped.
-     ========================================================== */
-
-  /* Position the mobile nav dropdown near the top-right corner */
-  .navmenu {
-    position: absolute;
-    top: 62px;
-    right: 1rem;
-    z-index: 3000;
-  }
-
-  /* Hide the menu links by default on mobile */
-  .navmenu ul {
-    display: none;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-width: 230px;
-    padding: 1rem;
-    margin: 0;
-    list-style: none;
-
-    /* Dropdown appearance */
-    background: rgba(20, 20, 20, 0.98);
-    border-radius: 16px;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(232, 168, 168, 0.18);
-  }
-
-  /* Show the menu links when JavaScript adds the nav-open class */
-  .navmenu.nav-open ul {
-    display: flex;
-  }
-
-  /* Style each mobile menu link */
-  .navmenu a {
-    display: block;
-    padding: 0.75rem 1rem;
-    color: var(--soft-white);
-    font-size: 0.95rem;
-    border-radius: 10px;
-  }
-
-  /* Highlight active and hovered menu links */
-  .navmenu a:hover,
-  .navmenu a.active {
-    background: rgba(232, 168, 168, 0.15);
-    color: var(--coral-accent);
-  }
-
-  /* Hamburger / close icon */
-  .mobile-nav-toggle {
-    display: block;
-    font-size: 1.9rem;
-    cursor: pointer;
-    color: var(--soft-white);
-    z-index: 3100;
-    position: relative;
   }
 
 
@@ -1563,9 +1527,25 @@ section {
   }
   
   .projects-section {
-    margin-top: 30px;
-    padding: 20px 15px 25px;
+    width: calc(100% - 32px);
+    margin: 32px auto 0;
+    padding: 20px;
   }
+  .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .project-card { min-width: 0; height: auto; }
+  .project-thumb { height: auto; aspect-ratio: 16 / 9; }
+  .project-body { padding: 20px; gap: 12px; }
+  .project-description { min-height: 0; overflow-wrap: anywhere; }
+  .project-button { box-shadow: none; }
+  .contact-section { padding: 32px 16px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .contact-card { min-width: 0; padding: 20px; overflow-wrap: anywhere; }
+  .form-field input, .form-field textarea { min-width: 0; width: 100%; font-size: 16px; }
+  .about-hero { padding: 32px 16px; }
+  .about-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero { padding-top: 100px; }
+  .hero .container { padding-inline: 16px; min-width: 0; }
+  .hero p { overflow-wrap: anywhere; }
 
   .projects-title {
     font-size: 1.6rem;
@@ -1619,6 +1599,7 @@ section {
 #about,
 #education-skills,
 #projects,
+#notes-explorations,
 #contact {
   scroll-margin-top: 80px;
 }
@@ -1660,3 +1641,109 @@ section {
   transform: scale(1.05);
   background: #0a4a7a;
 }
+
+
+/* ===== EDUCATION & SKILLS: APPROVED COMPACT LAYOUT ===== */
+#education-skills { --section-card:#141027; --section-inner:#211B35; --section-muted:#C8C2D5; max-width:1400px; width:100%; display:grid; grid-template-columns:minmax(0,35fr) minmax(0,65fr); gap:16px; padding:24px 16px; align-items:stretch; line-height:1.5; }
+#education-skills :is(h1,h2,h3,h4,p) { margin:0; }
+#education-skills :is(.education-section,.tools-skills-section,.unified-approach) { background:var(--section-card); min-width:0; width:100%; padding:18px; }
+#education-skills .section-header { text-align:left; margin-bottom:14px; }
+#education-skills :is(.section-header h1,.tools-text h2) { font-size:1.4rem; font-weight:800; line-height:1.3; margin-bottom:5px; }
+#education-skills :is(.section-header p,.tools-text p) { font-size:.88rem; color:var(--section-muted); }
+#education-skills .education-item { padding:14px 0; margin:0; border:0; }
+#education-skills .education-item:last-child { padding-bottom:0; }
+#education-skills .education-item + .education-item { border-top:1px solid rgba(232,168,168,.15); margin-top:12px; }
+#education-skills .education-header { flex-direction:row; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+#education-skills .education-title { font-size:1.12rem; font-weight:800; margin-bottom:3px; }
+#education-skills .education-subtitle { font-size:.88rem; }
+#education-skills .education-period { font-size:.75rem; font-weight:700; padding:3px 10px; }
+#education-skills .education-description { color:var(--section-muted); font-size:.88rem; line-height:1.6; }
+#education-skills .training-section { margin-top:14px; padding:12px; background:rgba(232,168,168,.05); }
+#education-skills .training-title { font-size:.92rem; margin-bottom:12px; gap:8px; }
+#education-skills .training-title i { margin:0; }
+#education-skills .training-list { display:grid; gap:10px; margin:0; padding:0; }
+#education-skills .training-list li { gap:9px; margin:0; padding:0; }
+#education-skills .training-list li i { margin:3px 0 0; flex-shrink:0; font-size:.95rem; }
+#education-skills .training-text { font-size:.87rem; }
+#education-skills .training-description { color:var(--section-muted); font-size:.79rem; line-height:1.45; margin-top:2px; }
+#education-skills .tools-header { flex-direction:row; text-align:left; gap:11px; margin-bottom:16px; }
+#education-skills .tools-icon { width:42px; height:42px; flex-shrink:0; border-radius:9px; }
+#education-skills .tools-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-items:stretch; margin:0; }
+#education-skills .tool-card { display:flex; flex-direction:row; align-items:flex-start; gap:10px; min-width:0; height:auto; padding:10px; background:var(--section-inner); }
+#education-skills .tool-card::before { display:none; }
+#education-skills .tool-card:hover { transform:translateY(-2px); border-color:var(--coral-accent); }
+#education-skills .tool-icon { width:32px; height:32px; margin:0; flex-shrink:0; font-size:1rem; }
+#education-skills .freshdesk-card .tool-icon { background:#278E79; color:white; }
+#education-skills .tool-content { flex:1; min-width:0; display:flex; flex-direction:column; align-self:stretch; }
+#education-skills .tool-name { font-size:.92rem; font-weight:700; line-height:1.5; margin-bottom:2px; }
+#education-skills .tool-description { font-size:.79rem; color:var(--section-muted); line-height:1.4; margin-bottom:6px; }
+#education-skills .proficiency { justify-content:flex-start; gap:4px; margin-top:auto; }
+#education-skills .dot { width:6px; height:6px; box-shadow:none; }
+#education-skills .dot.inactive { background:rgba(255,255,255,.15); border:0; }
+#education-skills .skills-approach { margin-top:18px; }
+#education-skills .skills-header { margin-bottom:12px; }
+#education-skills .skills-title { font-size:1.15rem; font-weight:800; margin-bottom:4px; }
+#education-skills .skills-tagline { font-size:.85rem; color:var(--section-muted); }
+#education-skills .skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:stretch; }
+#education-skills .skill-category { background:var(--section-inner); padding:12px; height:auto; min-width:0; border-radius:9px; }
+#education-skills .category-header { padding-bottom:9px; margin-bottom:10px; border-bottom:1px solid rgba(232,168,168,.15); }
+#education-skills .category-icon { width:29px; height:29px; border-radius:6px; }
+#education-skills .category-title { font-size:.95rem; font-weight:700; }
+#education-skills .skills-list { display:grid; gap:12px; margin:0; padding:0; }
+#education-skills .skills-list li { background:transparent; border:0; border-left:2px solid rgba(232,168,168,.25); border-radius:0; margin:0; padding:0 0 0 9px; }
+#education-skills .skills-list li:hover { border-left-color:var(--coral-accent); }
+#education-skills .skill-name { font-size:.88rem; line-height:1.5; margin-bottom:3px; }
+#education-skills .skill-description { display:block; font-size:.8rem; color:var(--section-muted); line-height:1.45; }
+#education-skills .unified-approach { grid-column:1/-1; margin:0; padding:16px; }
+#education-skills .approach-header { margin-bottom:16px; }
+#education-skills .approach-title { font-size:1.4rem; font-weight:800; margin-bottom:5px; }
+#education-skills .approach-tagline { font-size:.88rem; font-weight:400; color:var(--section-muted); }
+#education-skills .workflow-steps { grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+#education-skills .workflow-steps::before { top:31px; height:1px; }
+#education-skills .workflow-step { background:var(--section-inner); border-radius:9px; padding:12px 10px; }
+#education-skills .step-icon { width:36px; height:36px; font-size:1rem; border-width:1.5px; margin:0 auto 10px; box-shadow:none; }
+#education-skills .step-number { width:17px; height:17px; font-size:.65rem; }
+#education-skills .step-text { font-size:.9rem; margin-bottom:5px; }
+#education-skills .step-description { font-size:.8rem; line-height:1.45; color:var(--section-muted); }
+@media(max-width:1000px) { #education-skills { grid-template-columns:minmax(0,38fr) minmax(0,62fr); gap:12px; padding:18px 12px; } #education-skills :is(.education-section,.tools-skills-section) { padding:14px; } }
+@media(max-width:700px) { #education-skills { grid-template-columns:minmax(0,1fr); } #education-skills .workflow-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } #education-skills .workflow-steps::before { display:none; } }
+@media(max-width:440px) { #education-skills :is(.tools-grid,.skills-grid) { grid-template-columns:1fr; } #education-skills .unified-approach { padding:12px; } }
+
+
+/* Final two-column education and skills layout */
+#education-skills .tools-skills-section {display:flex;flex-direction:column;justify-content:flex-start;gap:20px;}
+#education-skills .tools-header {margin-bottom:0;}
+#education-skills :is(.professional-skills,.guiding-principles) {padding-top:18px;border-top:1px solid rgba(232,168,168,.15);margin:0;}
+#education-skills .subsection-header {margin-bottom:14px;text-align:left;}
+#education-skills .subsection-title {display:flex;align-items:center;gap:9px;font-size:1.08rem;font-weight:800;margin-bottom:5px;}
+#education-skills .subsection-title i {color:#E8A8A8;font-size:1.1rem;}
+#education-skills .subsection-subtitle {font-size:.83rem;color:var(--section-muted);line-height:1.5;}
+#education-skills :is(.professional-grid,.principle-grid) {display:grid;gap:10px;align-items:stretch;}
+#education-skills .professional-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+#education-skills .principle-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+#education-skills .principle-card {background:var(--section-inner);border:1px solid rgba(232,168,168,.15);border-radius:9px;padding:14px 12px;min-width:0;transition:.2s ease;}
+#education-skills .principle-card:hover {transform:translateY(-2px);border-color:#E8A8A8;}
+#education-skills .principle-icon {width:34px;height:34px;display:grid;place-items:center;color:#E8A8A8;font-size:1rem;margin-bottom:10px;}
+#education-skills .professional-card {background:transparent;border:0;border-left:2px solid var(--coral-accent);border-radius:0;padding:4px 0 4px 14px;min-width:0;box-shadow:none;}
+#education-skills .professional-icon {background:transparent;width:auto;height:auto;display:flex;align-items:center;justify-content:flex-start;color:var(--coral-accent);font-size:1.4rem;margin-bottom:10px;}
+#education-skills .professional-card h4 {font-size:.94rem;font-weight:700;margin-bottom:6px;line-height:1.4;overflow-wrap:anywhere;}
+#education-skills .professional-card p {font-size:.82rem;line-height:1.6;color:var(--section-muted);margin:0;}
+#education-skills .principle-icon {border:1.5px solid #E8A8A8;border-radius:50%;margin:0 auto 8px;}
+#education-skills .principle-card {text-align:center;}
+#education-skills .principle-card h4 {font-size:.92rem;font-weight:700;margin-bottom:6px;overflow-wrap:anywhere;}
+#education-skills .principle-card p {font-size:.8rem;line-height:1.55;color:var(--section-muted);}
+#education-skills .training-list {gap:17px;}
+#education-skills .training-section {padding:16px;margin-top:20px;}
+@media(max-width:800px) {#education-skills {grid-template-columns:minmax(0,1fr);}}
+@media(max-width:768px) {
+  #education-skills {padding:32px 16px 0;gap:16px;}
+  #education-skills :is(.education-section,.tools-skills-section) {padding:20px;}
+  #education-skills .tools-skills-section {gap:24px;}
+  #education-skills :is(.professional-grid,.tools-grid,.principle-grid) {grid-template-columns:minmax(0,1fr);gap:16px;}
+  #education-skills .tool-card {padding:16px;gap:12px;}
+  #education-skills .principle-card {padding:20px;}
+  #education-skills .professional-card {padding:6px 0 6px 14px;}
+  #education-skills :is(.professional-skills,.guiding-principles) {padding-top:24px;}
+  #education-skills .subsection-header {margin-bottom:18px;}
+}
+
