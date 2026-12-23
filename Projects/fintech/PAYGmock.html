@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PAYG OpsFlow Review Demo</title>
+  <title>OpsFlow | PAYG Financial Operations</title>
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -108,119 +108,6 @@
 
     .brand-text strong { display: block; font-size: 15px; }
     .brand-text span { color: #cfe1f1; font-size: 11px; }
-
-
-    /* Sidebar O icon quick action menu */
-    .brand-with-actions {
-      position: relative;
-      margin-bottom: 24px;
-    }
-
-    .brand-with-actions .brand {
-      margin-bottom: 0;
-    }
-
-    .sidebar-menu-toggle {
-      display: none;
-    }
-
-    .action-brand-mark {
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .action-brand-mark:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
-    }
-
-    .sidebar-action-menu {
-      display: none;
-      position: absolute;
-      top: 48px;
-      left: 0;
-      width: 380px;
-      max-width: calc(100vw - 40px);
-      background: #ffffff;
-      color: #555555;
-      border: 2px solid #333333;
-      border-radius: 5px;
-      padding: 12px 14px 14px;
-      z-index: 9999;
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
-    }
-
-    .sidebar-menu-toggle:checked ~ .sidebar-action-menu {
-      display: block;
-    }
-
-    .sidebar-action-close {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 24px;
-      height: 24px;
-      background: #555555;
-      color: #ffffff;
-      border-radius: 4px;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .quick-menu-group {
-      margin-bottom: 18px;
-    }
-
-    .quick-menu-group:last-of-type {
-      margin-bottom: 10px;
-    }
-
-    .quick-menu-title {
-      color: #555555;
-      font-size: 13px;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #333333;
-    }
-
-    .quick-menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px 9px;
-    }
-
-    .quick-menu-grid button {
-      min-height: 29px;
-      background: #4a4a4a;
-      color: #ffffff;
-      border: none;
-      border-radius: 2px;
-      padding: 6px 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: default;
-      line-height: 1.2;
-      text-align: center;
-    }
-
-    .quick-menu-grid button:hover {
-      background: var(--primary);
-    }
-
-    .quick-menu-note {
-      margin-top: 8px;
-      padding: 8px 9px;
-      background: #f2f8fd;
-      color: var(--primary);
-      border: 1px solid #cbdff0;
-      border-radius: 5px;
-      font-size: 12px;
-      line-height: 1.35;
-    }
 
 
     .side-nav { display: grid; gap: 6px; }
@@ -523,7 +410,7 @@
       margin-top: 13px;
       border: 1px solid var(--line);
       border-radius: 12px;
-      overflow: hidden;
+      overflow-x: auto;
       position: relative;
     }
 
@@ -715,12 +602,14 @@
     .modal-overlay:target { display: flex; }
 
     .modal-card {
+      max-height: 90vh;
+      overflow-y: auto;
       width: min(880px, 96vw);
       background: #ffffff;
       border-radius: 16px;
       border: 1px solid #98a7b7;
       box-shadow: 0 22px 60px rgba(15, 23, 42, 0.26);
-      overflow: hidden;
+      overflow-y: auto;
     }
 
     .modal-header {
@@ -820,41 +709,6 @@
 
 
 
-    /* Fix: keep the O-icon quick action menu above the main cards */
-    .sidebar,
-    .focus-sidebar {
-      position: sticky;
-      z-index: 300;
-      overflow: visible;
-    }
-
-    .focus-sidebar {
-      position: relative;
-    }
-
-    .brand-with-actions {
-      position: relative;
-      z-index: 500;
-      overflow: visible;
-    }
-
-    .sidebar-action-menu {
-      z-index: 9999;
-    }
-
-    .main {
-      position: relative;
-      z-index: 1;
-    }
-
-    .workflow-strip,
-    .customer-summary,
-    .dashboard-grid,
-    .card {
-      position: relative;
-      z-index: 1;
-    }
-
     @media (max-width: 1150px) {
       .workflow-strip { grid-template-columns: repeat(3, 1fr); }
       .dashboard-grid { grid-template-columns: 1fr; }
@@ -868,7 +722,7 @@
 
     @media (max-width: 820px) {
       .app-shell { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
+      .sidebar { display: flex; position: static; height: auto; }
       .main { padding: 16px; }
       .topbar,
       .customer-summary { grid-template-columns: 1fr; flex-direction: column; }
@@ -878,80 +732,90 @@
       .modal-grid,
       .refund-form { grid-template-columns: 1fr; }
       .submit-btn { grid-column: 1; }
-      .focus-overlay:target { grid-template-columns: 1fr; }
-      .focus-sidebar { display: none; }
+      .focus-overlay:target { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); overflow-y: auto; }
+      .focus-sidebar { display: flex; height: auto; max-height: 30vh; overflow-y: auto; }
       .focus-panel { width: calc(100vw - 32px); margin: 16px; }
     }
-  </style>
+  .scenario-card{margin-bottom:18px}.scenario-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.scenario-controls select{flex:1;min-width:0}.scenario-card select,.decision-select{display:block;width:100%;padding:12px;border:1px solid #b8c6d4;border-radius:7px;background:white;color:#142f4a;font:inherit;margin:8px 0}.scenario-controls select{width:auto}.complaint-label{font-size:12px;color:#64748b;margin-top:12px}#complaint{font-weight:600;margin:6px 0}.decision-feedback{line-height:1.6;margin-top:12px}.assess{margin-top:8px}
+#view-case-workspace .focus-panel{background:#f3f6fa;padding:0 22px 22px;box-sizing:border-box} .workspace-heading{padding:20px 0 16px}.workspace-heading h2{margin:5px 0;color:#204e70;font-size:25px}.workspace-heading p{margin:0;color:#526477}.workspace-kicker{font-size:11px;font-weight:700;letter-spacing:1px;color:#526477} #view-case-workspace .card{border:1px solid #dce4ec;border-radius:12px;margin:0 0 14px;background:white} .workspace-complaint{background:#f0f5fa;border-left:3px solid #204e70;padding:10px 14px;margin-top:14px;border-radius:5px}.workspace-complaint .complaint-label{margin:0}.workspace-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.workspace-links a{border:1px solid #dce4ec;border-radius:7px;padding:11px;text-decoration:none;color:#204e70;font-weight:600}.workspace-links a:hover{background:#edf4fa}.panel-toolbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:white;border-bottom:1px solid #dce4ec;gap:10px}.panel-toolbar .focus-close{position:static;float:none;margin:0}.panel-back{border:1px solid #ccd8e4;background:white;color:#204e70;border-radius:7px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}.panel-back:disabled{opacity:.45;cursor:default}.modal-header .panel-back{margin-right:8px}.focus-panel>.workflow-strip{display:none}@media(max-width:600px){#view-case-workspace .focus-panel{padding:0 12px 12px}.workspace-links{grid-template-columns:1fr}.scenario-controls select{flex-basis:100%}}
+
+/* Visual refinement: local fonts, restrained surfaces and financial hierarchy. */
+:root{--bg:#f4f6f9;--line:#dce3eb;--shadow:0 2px 6px rgba(20,47,74,.035);--radius:12px;--muted:#596779}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px}
+.main{min-width:0}.topbar h1{font-weight:700}.demo-badge,.pill{font-weight:600}.customer-summary{align-items:center;padding:18px;margin-top:12px}.customer-summary h2{color:var(--ink);font-size:23px;font-weight:650}.customer-summary>div:first-child{display:flex;align-items:center;gap:12px}.customer-avatar{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e8eff6;color:var(--primary);font-weight:700}.active-case-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}.active-case-bar a{margin-left:auto;text-decoration:none;font-weight:600}.active-case-bar small{display:block;color:var(--muted);font-size:11px}.active-case-bar #active-case{font-weight:600;color:var(--ink)}
+.card-header{padding:15px 18px;background:#fff}.card-header h3{font-size:16px;font-weight:650}.card-body{padding:18px}.data-grid{gap:16px 20px}.field span{text-transform:none;letter-spacing:0;font-weight:500;font-size:12px}.field strong{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}.financial-primary strong{font-size:21px;letter-spacing:-.035em;color:var(--ink)}.repayment-progress{margin:16px 0 0;padding:12px 0;border-top:1px solid var(--line)}.repayment-progress label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.repayment-progress progress{width:100%;height:8px;display:block;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#e7edf3}.repayment-progress progress::-webkit-progress-bar{background:#e7edf3}.repayment-progress progress::-webkit-progress-value{background:#285575}.repayment-progress progress::-moz-progress-bar{background:#285575}.workflow-step{border-radius:8px;background:white}.workflow-step strong{font-weight:600}.status-row{border-radius:8px}.status-row span.access-open{color:#087443;font-weight:650}.status-row span.access-locked{color:#a33b32;font-weight:650}.access-indicator{font-size:12px;font-weight:600;margin:10px 0;color:#526477}.access-indicator.mismatch{color:#9a5b00}.side-nav a{display:flex;align-items:center;gap:9px;font-weight:500}.side-nav a svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.note{border-radius:8px}.summary-status .pill.good{display:none}@media(max-width:600px){.active-case-bar a{margin-left:0}.financial-primary strong{font-size:18px}.card-body{padding:14px}.customer-summary>div:first-child{align-items:flex-start}}
+
+/* Compact account layout and consistent navigation */
+.compact-account .card-header{padding:12px 14px}.compact-account .card-body{padding:13px 14px}.compact-account .data-grid{gap:10px 18px}.compact-account .field strong{font-size:14px;letter-spacing:0}.compact-account .field span{font-size:12px;font-weight:500}.compact-account .note{background:#f3f6f9;border:1px solid #e0e6ed;color:#526477;padding:9px 10px;margin-top:12px;font-size:12px;line-height:1.5}.side-nav{gap:4px}.side-nav a{padding:10px 11px;gap:10px;font-weight:500;border-radius:7px;color:#cbdce9}.side-nav a svg{width:18px;height:18px;stroke-width:1.85;flex-shrink:0}.side-nav a.active{font-weight:650;background:#304c62;color:#fff}.brand{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #344d60}.payg-back-button{background:transparent;border:0;padding:10px 4px;font-weight:500;color:#cbdce9;border-radius:6px}.payg-back-button:hover{transform:none;background:#304c62}.sidebar-back-wrap{border-top:1px solid #344d60;padding-top:10px}
+
+/* Final selective restoration of original OpsFlow identity. */
+.active-case-bar{background:#fff8e9;border:1px dashed #e1ad32;color:#604600}
+.active-case-bar small,.active-case-bar #active-case{color:#604600}
+.customer-summary h2{font-family:Arial,Helvetica,sans-serif;color:var(--accent);font-size:24px;font-weight:700}
+.compact-account{font-family:Arial,Helvetica,sans-serif}
+.compact-account .card-header{background:#fbfdff}
+.compact-account .card-header h3{font-size:15px;font-weight:700}
+.compact-account .field span{color:#667085;font-size:11px;text-transform:uppercase;letter-spacing:.03em;font-weight:800;margin-bottom:2px}
+.compact-account .field strong{color:#344054;font-size:13px;font-weight:800;letter-spacing:normal}
+.compact-account .note{background:#fff8e9;border:1px dashed #e1ad32;color:#604600;font-size:13px;line-height:1.45;padding:10px 11px;border-radius:12px}
+
+/* Final readability and spacing pass */
+body{line-height:1.5}
+.app-shell{grid-template-columns:220px minmax(0,1fr)}
+.sidebar,.focus-sidebar{padding:16px 12px;overflow-y:auto}
+.brand{gap:10px;margin-bottom:14px;padding-bottom:14px}.brand-mark{flex:none}
+.side-nav{gap:3px}.side-nav a{min-height:42px;padding:9px 10px;font-size:13px;line-height:1.4;font-weight:500;gap:10px}.side-nav a svg{width:16px;height:16px;stroke-width:1.75}.side-nav a.active{font-weight:650}.side-nav a:focus-visible,.payg-back-button:focus-visible{outline:2px solid #cbdce9;outline-offset:2px}
+.payg-back-button{justify-content:flex-start;font-size:13px;line-height:1.4;padding:10px 4px}.sidebar-back-wrap{margin-top:auto}
+.dashboard-grid,.stack{gap:14px;align-items:start}.card{border-radius:12px;min-width:0}.card-header,.compact-account .card-header{padding:11px 14px;gap:10px}.card-header h3,.compact-account .card-header h3{font-size:16px}.card-header p{font-size:13px;line-height:1.4}.card-body,.compact-account .card-body{padding:14px}.data-grid,.compact-account .data-grid{gap:10px 16px}.field strong,.compact-account .field strong{font-size:14px;overflow-wrap:anywhere}.compact-account .field span{font-size:12px}.field p{font-size:13px;line-height:1.45}.compact-account .note{padding:8px 10px;margin-top:10px}.customer-summary{padding:14px}.active-case-bar{padding:9px 14px}.workflow-strip{padding:12px;margin-bottom:14px}.status-row{padding:9px 12px}.focus-panel{border-radius:12px;align-self:start}.focus-panel .card{border-radius:12px}.panel-toolbar{padding:8px 14px}.workspace-heading{padding:14px 0 12px}.workspace-heading h2{font-size:23px}.workspace-links{gap:8px;margin:10px 0}.workspace-links a{padding:9px 11px}.workspace-complaint{margin-top:10px}.modal-body{padding:14px}.payment-table-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:820px){.app-shell{grid-template-columns:minmax(0,1fr)}.sidebar,.focus-sidebar{padding:12px}.sidebar .side-nav,.focus-sidebar .side-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:12px}.focus-panel{max-width:calc(100vw - 24px);width:calc(100vw - 24px);margin:12px}.focus-overlay:target{grid-template-columns:minmax(0,1fr)}.focus-sidebar{max-height:28vh}.topbar,.customer-summary{align-items:flex-start}.demo-badge{max-width:100%;white-space:normal}.active-case-bar{overflow-wrap:anywhere}.card-header{flex-wrap:wrap}.workflow-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-step{min-width:0}.status-row{overflow-wrap:anywhere}}
+@media(max-width:420px){.side-nav a{font-size:13px;gap:7px;padding:8px}.workflow-strip{grid-template-columns:1fr}.compact-account .data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-body,.compact-account .card-body{padding:12px}}
+
+/* Workspace identity refinements */
+#view-case-workspace .workspace-heading{background:#142f45;border-radius:10px;padding:14px 16px;margin:12px 0 14px}#view-case-workspace .workspace-heading h2{color:#fff}#view-case-workspace .workspace-heading p{color:#d5e3ef}#view-case-workspace .workspace-kicker{color:#b9d2e5}
+#view-case-workspace .card-header{background:#e8f0f6}#view-case-workspace .workspace-complaint{background:#fff8e8;border:1px solid #e6b64c;border-left:3px solid #d99a20;color:#624710}#view-case-workspace .complaint-label{color:#856014;font-weight:700;text-transform:uppercase;font-size:11px}#view-case-workspace .workspace-links a{display:flex;align-items:center;gap:9px;background:#f5f8fb;border-color:#d5e1eb}#view-case-workspace .workspace-links a:hover{background:#e8f0f6} .workspace-links svg,.workspace-section-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.workspace-section-icon{vertical-align:-3px;margin-right:7px}.workspace-customer{display:flex;align-items:center;gap:10px;margin-top:14px}.workspace-customer .customer-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e8eff6;color:#204e70;font-weight:700}.workspace-customer h3{margin:0;font-size:19px}.workspace-customer small{color:#526477}.customer-name-accent,.field strong.customer-name-accent,.payment-table td.customer-name-accent{color:#b66b00!important;font-weight:700}.customer-summary h2{color:#e89000!important}#scenario{color:#a45f00;font-weight:600}#scenario option{color:#24354a;font-weight:400}
+
+/* Approved text-only navigation and compact workspace */
+.side-nav{gap:6px}
+.side-nav a{padding:11px 12px;min-height:42px;font-size:14px;line-height:1.4;font-weight:500;color:#d5e3ef}
+.side-nav a.active{background:#304c62;color:#fff;font-weight:650}
+.side-nav a svg{display:none}
+#view-case-workspace .focus-panel{padding:0 16px 16px}
+#view-case-workspace .workspace-heading{padding:10px 12px;margin:10px 0;border-radius:8px}
+#view-case-workspace .workspace-kicker{display:none}
+#view-case-workspace .workspace-heading h2{font-size:20px;margin:0 0 3px}
+#view-case-workspace .workspace-heading p{font-size:13px;line-height:1.4}
+#view-case-workspace .card{margin:0 0 10px;border-radius:9px}
+#view-case-workspace .card-header{padding:8px 12px}
+#view-case-workspace .card-body{padding:10px 12px;font-size:14px}
+#view-case-workspace .card-body p{margin:4px 0;line-height:1.45}
+#view-case-workspace .scenario-controls{gap:8px}
+#scenario{color:#344054;font-weight:400;padding:9px 10px;margin:4px 0;min-height:40px}
+#view-case-workspace .workspace-customer{margin-top:8px;gap:8px}
+#view-case-workspace .workspace-customer .customer-avatar{width:32px;height:32px;flex:none}
+#view-case-workspace .workspace-customer h3{font-size:18px}
+#view-case-workspace .workspace-customer>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;flex-wrap:wrap}
+#view-case-workspace .workspace-complaint{margin-top:8px;padding:7px 10px;border:1px solid #e6b64c;color:#344054}
+#view-case-workspace .workspace-complaint .complaint-label{color:#667085;margin:0;font-size:11px}
+#view-case-workspace .workspace-links{gap:6px;margin:6px 0}
+#view-case-workspace .workspace-links a{padding:7px 10px;min-height:36px;box-sizing:border-box}
+#view-case-workspace .decision-select{padding:9px 10px;margin:5px 0;min-height:40px}
+#view-case-workspace .action-box{padding:8px 10px;margin:4px 0}
+@media(max-width:600px){#view-case-workspace .focus-panel{padding:0 10px 10px}.side-nav a{font-size:13px;padding:9px 10px}.side-nav{gap:4px}}
+</style>
 </head>
 
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <div class="brand-with-actions">
-        <input type="checkbox" id="sidebar-menu-toggle" class="sidebar-menu-toggle">
-
-        <div class="brand">
-          <label for="sidebar-menu-toggle" class="brand-mark action-brand-mark" title="Open quick action menu">O</label>
-          <div class="brand-text">
-            <strong>OpsFlow</strong>
-            <span>PAYG Review Demo</span>
-          </div>
-        </div>
-
-        <div class="sidebar-action-menu">
-          <label for="sidebar-menu-toggle" class="sidebar-action-close">×</label>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Devices</div>
-            <div class="quick-menu-grid">
-              <button>Send Credit</button>
-              <button>Send State</button>
-              <button>Direct Swap</button>
-              <button>Mark for return</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Account</div>
-            <div class="quick-menu-grid">
-              <button>Update Info</button>
-              <button>Update Custom Fields</button>
-              <button>Add Product</button>
-              <button>Free Usage</button>
-              <button>Suspend AC</button>
-              <button>Block AC</button>
-              <button>Sell Add-on</button>
-              <button>More Info</button>
-              <button>Sign up Info</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Customer</div>
-            <div class="quick-menu-grid">
-              <button>Add Comment</button>
-              <button>Send SMS</button>
-              <button>Check Eligibility</button>
-              <button>Security Codes</button>
-              <button>Health Insurance</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-note">
-            Demo actions only. No live account, payment, customer, or device changes are performed.
-          </div>
-        </div>
-      </div>
-
+      <div class="brand"><div class="brand-mark">O</div><div class="brand-text"><strong>OpsFlow</strong><span>PAYG Financial Operations</span></div></div>
       <nav class="side-nav">
         <a href="#view-case-workspace" class="active">Case Workspace</a>
-        <a href="#view-account-context">Account Context</a>
+        <a href="#view-account-context">Account Overview</a>
         <a href="#view-payment-verification">Payment Verification</a>
-        <a href="#view-device-check">Device Check</a>
-        <a href="#view-access-reconciliation">Access Reconciliation</a>
-        <a href="#view-remedial-review">Remedial Review</a>
-        <a href="#view-escalation-trigger">Escalation Trigger</a>
+        <a href="#view-device-check">Device Status</a>
+        <a href="#view-access-reconciliation">Access Verification</a>
+        <a href="#view-remedial-review">Resolution Actions</a>
+        <a href="#view-escalation-trigger">Case Escalation</a>
       </nav>
       <div class="sidebar-back-wrap">
         <a href="fintech-project.html" class="payg-back-button">← Back to Fintech Workflow</a>
@@ -961,17 +825,17 @@
     <main class="main">
       <header class="topbar">
         <div>
-          <h1>PAYG Customer Access Review</h1>
-          <p>Privacy-safe workflow interface for account, payment, device, and access verification.</p>
+          <h1>Customer Operations Dashboard</h1>
+          <p>Investigate customer accounts, verify payments and review resolution options.</p>
         </div>
-        <div class="demo-badge">Portfolio Demo Only</div>
+        <div class="demo-badge">Synthetic data · No live transactions</div>
       </header>
 
-      <section class="customer-summary">
-        <div>
-          <h2>Demo Customer</h2>
+      <div class="active-case-bar"><div><small>Active case</small><span id="active-case"></span></div><a href="#view-case-workspace">Switch case →</a></div><section class="customer-summary">
+        <div><span class="customer-avatar" aria-hidden="true">JD</span><div>
+          <h2>John Doe</h2>
           <p>Customer Ref: CUST-1900508000 · Account Record: ACC-000001-2 · Review Type: payment reflected, access verification needed</p>
-        </div>
+        </div></div>
 
         <div class="summary-status">
           <span class="pill warning">Verification Needed</span>
@@ -982,27 +846,27 @@
 
       <section class="workflow-strip" aria-label="PAYG review workflow">
         <div class="workflow-step" tabindex="0">
-          <div class="step-top"><span class="step-number">1</span><strong>Account Context</strong><span class="info-dot">i</span></div>
-          <div class="tooltip">Check status, balance, collection speed, and “To Get on Track” amount.</div>
+          <div class="step-top"><span class="step-number">1</span><strong>Account Overview</strong><span class="info-dot">i</span></div>
+          <div class="tooltip">Check status, balance, repayment rate, and amount to catch up.</div>
         </div>
         <div class="workflow-step" tabindex="0">
           <div class="step-top"><span class="step-number">2</span><strong>Payment Verification</strong><span class="info-dot">i</span></div>
           <div class="tooltip">Review latest payment, expand history, and inspect receipt details.</div>
         </div>
         <div class="workflow-step" tabindex="0">
-          <div class="step-top"><span class="step-number">3</span><strong>Device Check</strong><span class="info-dot">i</span></div>
+          <div class="step-top"><span class="step-number">3</span><strong>Device Status</strong><span class="info-dot">i</span></div>
           <div class="tooltip">Confirm activation, credit timing, and device communication signals.</div>
         </div>
         <div class="workflow-step" tabindex="0">
-          <div class="step-top"><span class="step-number">4</span><strong>Access State</strong><span class="info-dot">i</span></div>
+          <div class="step-top"><span class="step-number">4</span><strong>Access Verification</strong><span class="info-dot">i</span></div>
           <div class="tooltip">Compare expected access state against actual access state.</div>
         </div>
         <div class="workflow-step" tabindex="0">
-          <div class="step-top"><span class="step-number">5</span><strong>Remedial Review</strong><span class="info-dot">i</span></div>
-          <div class="tooltip">Review refresh, transfer, refund, or direct resolution options.</div>
+          <div class="step-top"><span class="step-number">5</span><strong>Resolution Actions</strong><span class="info-dot">i</span></div>
+          <div class="tooltip">Explore available actions before recording your decision in Case Workspace.</div>
         </div>
         <div class="workflow-step" tabindex="0">
-          <div class="step-top"><span class="step-number">6</span><strong>Escalation Trigger</strong><span class="info-dot">i</span></div>
+          <div class="step-top"><span class="step-number">6</span><strong>Case Escalation</strong><span class="info-dot">i</span></div>
           <div class="tooltip">Escalate persistent access, receipt, allocation, or technical issues.</div>
         </div>
       </section>
@@ -1011,18 +875,18 @@
         <div class="stack">
           <section class="card" id="account-context">
             <div class="card-header">
-              <div><h3>Account Context</h3><p>Account standing and payment readiness signals</p></div>
+              <div><h3>Account Overview</h3><p>Check the account balance and repayment progress</p></div>
               <span class="pill warning">Not Verified</span>
             </div>
             <div class="card-body">
               <div class="data-grid">
                 <div class="field"><span>Account Status</span><strong class="good">Active</strong></div>
                 <div class="field"><span>Total Financing</span><strong>GHS 3,300.00</strong></div>
-                <div class="field"><span>Amount Paid</span><strong>GHS 620.00 (19.0%)</strong></div>
+                <div class="field"><span>Amount Paid</span><strong>GHS 620.00 (18.8%)</strong></div>
                 <div class="field"><span>Outstanding</span><strong>GHS 2,680.00</strong></div>
                 <div class="field"><span>Available Balance</span><strong class="warning">GHS 18.40</strong></div>
-                <div class="field"><span>Collection Speed</span><strong class="good">117.0%</strong></div>
-                <div class="field"><span>To Get On Track</span><strong class="good">GHS 0.00</strong></div>
+                <div class="field"><span title="Illustrative ratio of actual repayments to scheduled repayments; values above 100% indicate payments ahead of schedule.">Repayment Rate</span><strong class="good">117.0% (illustrative)</strong></div>
+                <div class="field"><span>Amount to Catch Up</span><strong class="good">GHS 0.00</strong></div>
                 <div class="field"><span>Reference Code</span><strong>ACC-000001-2</strong></div>
               </div>
               <div class="note">Support note: customer reports payment is reflected, but access status still needs verification.</div>
@@ -1058,14 +922,14 @@
           </section>
 
           <section class="card" id="device-check">
-            <div class="card-header"><div><h3>Device & Communication Check</h3><p>Activation, credit timing, and communication signals</p></div></div>
+            <div class="card-header"><div><h3>Device Status</h3><p>Check device connection and last credit update</p></div></div>
             <div class="card-body">
               <div class="data-grid">
                 <div class="field"><span>Device Record</span><strong>Demo PAYG Device 001</strong></div>
-                <div class="field"><span>Communication State</span><strong class="good">Activated</strong></div>
-                <div class="field"><span>Last Credits Sent</span><strong>1</strong></div>
-                <div class="field"><span>Credit Sent Date</span><strong>27/05/2026 03:55:35</strong></div>
-                <div class="field"><span>Device IMEI</span><strong>IMEI-000000000000</strong></div>
+                <div class="field"><span>Device Connectivity</span><strong>Not verified</strong></div>
+                <div class="field"><span>Last Credit Issued</span><strong>1 day (sample)</strong></div>
+                <div class="field"><span>Last Credit Date</span><strong>27/05/2026 03:55:35</strong></div>
+                <div class="field"><span>Device IMEI</span><strong>SYN-IMEI-000000000000000</strong></div>
                 <div class="field"><span>Tamper Alert Review</span><strong class="good">No active alert shown</strong></div>
               </div>
             </div>
@@ -1075,7 +939,7 @@
             <div class="card-header"><div><h3>Case History Log</h3><p>Recent payment and support events</p></div></div>
             <div class="card-body">
               <div class="history-list">
-                <div class="history-item"><strong>Payment In · GHS 15.20</strong><span>Today · 03:55 · Actioned By: System</span></div>
+                <div class="history-item"><strong>Payment In · GHS 15.20</strong><span>27 May 2026 · 03:55 · Actioned By: System</span></div>
                 <div class="history-item"><strong>Payment In · GHS 16.00</strong><span>26 May 2026 · 16:05 · Actioned By: System</span></div>
                 <div class="history-item"><strong>Support Review Note Added</strong><span>26 May 2026 · 16:20 · Actioned By: Support Agent</span></div>
               </div>
@@ -1085,11 +949,11 @@
 
         <aside class="stack">
           <section class="card" id="access-reconciliation">
-            <div class="card-header"><div><h3>Access State Reconciliation</h3><p>Expected access compared with actual access</p></div></div>
+            <div class="card-header"><div><h3>Access Verification</h3><p>Expected access compared with actual access</p></div></div>
             <div class="card-body status-list">
               <div class="status-row"><strong>Enrollment State</strong><span>Enrolled</span></div>
-              <div class="status-row"><strong>Expected State</strong><span>Unlocked</span></div>
-              <div class="status-row"><strong>Actual State</strong><span>Locked</span></div>
+              <div class="status-row"><strong>Expected Access</strong><span>Unlocked</span></div>
+              <div class="status-row"><strong>Actual Access</strong><span>Locked</span></div>
               <div class="status-row"><strong>Last System Check</strong><span>27 May 2026 15:01</span></div>
               <div class="action-box">
 Access state does not match expected condition. If the customer still reports restriction, refresh account status and review device communication context.
@@ -1098,19 +962,19 @@ Access state does not match expected condition. If the customer still reports re
           </section>
 
           <section class="card" id="remedial-review">
-            <div class="card-header"><div><h3>Remedial Review</h3><p>Refresh, transfer, refund, or direct resolution options</p></div></div>
+            <div class="card-header"><div><h3>Resolution Actions</h3><p>Review available actions based on the account and payment records.</p></div></div>
             <div class="card-body">
               <div class="data-grid">
                 <div class="field"><span>Account Refresh</span><strong>Sync available credits</strong></div>
                 <div class="field"><span>Transfer Review</span><strong><a href="#payment-modal">Open transfer context</a></strong></div>
                 <div class="field"><span>Refund Review</span><strong><a href="#payment-modal-refund">Open refund form</a></strong></div>
-                <div class="field"><span>Direct Resolution</span><strong>Notify customer access is correct</strong></div>
+                <div class="field"><span>Direct Resolution</span><strong>Confirm access before notifying customer</strong></div>
               </div>
             </div>
           </section>
 
           <section class="card" id="escalation-trigger">
-            <div class="card-header"><div><h3>Escalation Trigger</h3><p>When the case should move beyond direct support</p></div></div>
+            <div class="card-header"><div><h3>Case Escalation</h3><p>When to ask another team for help</p></div></div>
             <div class="card-body">
               <div class="action-box">Escalate only if there is persistent access mismatch, unclear receipt status, payment allocation issue, or technical condition that cannot be resolved after verification.</div>
               <div class="note">Escalation context should include account status, payment receipt, payment timestamp, access state, device communication signal, and customer report.</div>
@@ -1120,15 +984,15 @@ Access state does not match expected condition. If the customer still reports re
           <section class="card">
             <div class="card-header"><div><h3>Case Note Preview</h3><p>Example documentation after review</p></div></div>
             <div class="card-body">
-              <div class="action-box">Customer reported that the device remained locked after payment.I reviewed the payment record, receipt, balance, and collection status. Expected State showed Unlocked, but Actual State remained Locked. I performed technical troubleshooting directly with the customer, refreshed the account/device status, and resolved the issue.</div>
+              <div class="action-box">Payment located and allocated to the sample account. Expected access is unlocked, but reported access remains locked. Further device status verification is required. Case remains open pending confirmation.</div>
             </div>
           </section>
 
-          <section class="privacy-note">Privacy-safe fictional interface created for portfolio demonstration. All customer details, account numbers, payment references, device identifiers, and values are fictional.</section>
+          <section class="privacy-note">OpsFlow is a personal educational prototype exploring general PAYG financial operations. All records and identifiers are synthetic. It is not affiliated with or connected to any commercial financing platform and performs no actual financial transactions.</section>
         </aside>
       </div>
 
-      <div class="footer">OpsFlow PAYG Review Demo · Fictional workflow interface for portfolio demonstration only.</div>
+      <div class="footer">OpsFlow PAYG Financial Operations Simulator · Fictional workflow interface for portfolio demonstration only.</div>
     </main>
   </div>
 
@@ -1136,69 +1000,15 @@ Access state does not match expected condition. If the customer still reports re
   <div id="view-case-workspace" class="focus-overlay">
     <a href="#" class="focus-backdrop"></a>
     <aside class="focus-sidebar">
-      <div class="brand-with-actions">
-        <input type="checkbox" id="focus-menu-toggle-1" class="sidebar-menu-toggle">
-
-        <div class="brand">
-          <label for="focus-menu-toggle-1" class="brand-mark action-brand-mark" title="Open quick action menu">O</label>
-          <div class="brand-text">
-            <strong>OpsFlow</strong>
-            <span>PAYG Review Demo</span>
-          </div>
-        </div>
-
-        <div class="sidebar-action-menu">
-          <label for="focus-menu-toggle-1" class="sidebar-action-close">×</label>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Devices</div>
-            <div class="quick-menu-grid">
-              <button>Send Credit</button>
-              <button>Send State</button>
-              <button>Direct Swap</button>
-              <button>Mark for return</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Account</div>
-            <div class="quick-menu-grid">
-              <button>Update Info</button>
-              <button>Update Custom Fields</button>
-              <button>Add Product</button>
-              <button>Free Usage</button>
-              <button>Suspend AC</button>
-              <button>Block AC</button>
-              <button>Sell Add-on</button>
-              <button>More Info</button>
-              <button>Sign up Info</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Customer</div>
-            <div class="quick-menu-grid">
-              <button>Add Comment</button>
-              <button>Send SMS</button>
-              <button>Check Eligibility</button>
-              <button>Security Codes</button>
-              <button>Health Insurance</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-note">
-            Demo actions only. No live account, payment, customer, or device changes are performed.
-          </div>
-        </div>
-      </div>
+      <div class="brand"><div class="brand-mark">O</div><div class="brand-text"><strong>OpsFlow</strong><span>PAYG Financial Operations</span></div></div>
       <nav class="side-nav">
         <a href="#view-case-workspace" class="active">Case Workspace</a>
-        <a href="#view-account-context">Account Context</a>
+        <a href="#view-account-context">Account Overview</a>
         <a href="#view-payment-verification">Payment Verification</a>
-        <a href="#view-device-check">Device Check</a>
-        <a href="#view-access-reconciliation">Access Reconciliation</a>
-        <a href="#view-remedial-review">Remedial Review</a>
-        <a href="#view-escalation-trigger">Escalation Trigger</a>
+        <a href="#view-device-check">Device Status</a>
+        <a href="#view-access-reconciliation">Access Verification</a>
+        <a href="#view-remedial-review">Resolution Actions</a>
+        <a href="#view-escalation-trigger">Case Escalation</a>
       </nav>
       <div class="sidebar-back-wrap">
         <a href="fintech-project.html" class="payg-back-button">← Back to Fintech Workflow</a>
@@ -1206,77 +1016,16 @@ Access state does not match expected condition. If the customer still reports re
     </aside>
     <section class="focus-panel">
       <a href="#" class="focus-close">×</a>
-      <section class="workflow-strip">
-        <div class="workflow-step" tabindex="0"><div class="step-top"><span class="step-number">1</span><strong>Account Context</strong><span class="info-dot">i</span></div><div class="tooltip">Check status, balance, collection speed, and “To Get on Track” amount.</div></div>
-        <div class="workflow-step" tabindex="0"><div class="step-top"><span class="step-number">2</span><strong>Payment Verification</strong><span class="info-dot">i</span></div><div class="tooltip">Review latest payment, expand history, and inspect receipt details.</div></div>
-        <div class="workflow-step" tabindex="0"><div class="step-top"><span class="step-number">3</span><strong>Device Check</strong><span class="info-dot">i</span></div><div class="tooltip">Confirm activation, credit timing, and device communication signals.</div></div>
-        <div class="workflow-step" tabindex="0"><div class="step-top"><span class="step-number">4</span><strong>Access State</strong><span class="info-dot">i</span></div><div class="tooltip">Compare expected access state against actual access state.</div></div>
-        <div class="workflow-step" tabindex="0"><div class="step-top"><span class="step-number">5</span><strong>Remedial Review</strong><span class="info-dot">i</span></div><div class="tooltip">Review refresh, transfer, refund, or direct resolution options.</div></div>
-        <div class="workflow-step" tabindex="0"><div class="step-top"><span class="step-number">6</span><strong>Escalation Trigger</strong><span class="info-dot">i</span></div><div class="tooltip">Escalate persistent access, receipt, allocation, or technical issues.</div></div>
-      </section>
+      <header class="workspace-heading"><span class="workspace-kicker">CUSTOMER OPERATIONS</span><h2>Case Workspace</h2><p>Manage your investigation and proposed resolution.</p></header><section class="card scenario-card"><div class="card-body"><label for="scenario">Choose a customer case</label><div class="scenario-controls"><select id="scenario"><option value="0">John Doe · Payment received, device locked</option><option value="1">Jane Doe · Payment not reflected</option><option value="2">Alex Smith · Duplicate payment</option><option value="3">Sam Taylor · Insufficient payment</option></select><button id="reset-case" type="button" class="submit-btn">Reset case</button></div><p id="reset-status" role="status" aria-live="polite" style="color:#087443;font-size:12px"></p><div class="workspace-customer"><span class="customer-avatar" id="workspace-initials"></span><div><h3 id="workspace-name" class="customer-name-accent"></h3><small id="workspace-reference"></small></div></div><div class="workspace-complaint"><p class="complaint-label">Customer complaint</p><p id="complaint"></p></div></div></section><section class="card"><div class="card-header"><h3>Investigation</h3></div><div class="card-body"><p>Check the records before choosing an action.</p><div class="workspace-links"><a href="#view-account-context">Account Overview →</a><a href="#view-payment-verification">Payment Verification →</a><a href="#view-device-check">Device Status →</a><a href="#view-access-reconciliation">Access Verification →</a><a href="#view-remedial-review">Resolution Actions →</a><a href="#view-escalation-trigger">Case Escalation →</a></div><p><a href="#">Open full dashboard</a></p></div></section>
     </section>
   </div>
 
   <div id="view-account-context" class="focus-overlay">
     <a href="#" class="focus-backdrop"></a>
     <aside class="focus-sidebar">
-      <div class="brand-with-actions">
-        <input type="checkbox" id="focus-menu-toggle-2" class="sidebar-menu-toggle">
-
-        <div class="brand">
-          <label for="focus-menu-toggle-2" class="brand-mark action-brand-mark" title="Open quick action menu">O</label>
-          <div class="brand-text">
-            <strong>OpsFlow</strong>
-            <span>PAYG Review Demo</span>
-          </div>
-        </div>
-
-        <div class="sidebar-action-menu">
-          <label for="focus-menu-toggle-2" class="sidebar-action-close">×</label>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Devices</div>
-            <div class="quick-menu-grid">
-              <button>Send Credit</button>
-              <button>Send State</button>
-              <button>Direct Swap</button>
-              <button>Mark for return</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Account</div>
-            <div class="quick-menu-grid">
-              <button>Update Info</button>
-              <button>Update Custom Fields</button>
-              <button>Add Product</button>
-              <button>Free Usage</button>
-              <button>Suspend AC</button>
-              <button>Block AC</button>
-              <button>Sell Add-on</button>
-              <button>More Info</button>
-              <button>Sign up Info</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Customer</div>
-            <div class="quick-menu-grid">
-              <button>Add Comment</button>
-              <button>Send SMS</button>
-              <button>Check Eligibility</button>
-              <button>Security Codes</button>
-              <button>Health Insurance</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-note">
-            Demo actions only. No live account, payment, customer, or device changes are performed.
-          </div>
-        </div>
-      </div>
+      <div class="brand"><div class="brand-mark">O</div><div class="brand-text"><strong>OpsFlow</strong><span>PAYG Financial Operations</span></div></div>
       <nav class="side-nav">
-        <a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context" class="active">Account Context</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check">Device Check</a><a href="#view-access-reconciliation">Access Reconciliation</a><a href="#view-remedial-review">Remedial Review</a><a href="#view-escalation-trigger">Escalation Trigger</a>
+        <a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context" class="active">Account Overview</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check">Device Status</a><a href="#view-access-reconciliation">Access Verification</a><a href="#view-remedial-review">Resolution Actions</a><a href="#view-escalation-trigger">Case Escalation</a>
       </nav>
       <div class="sidebar-back-wrap">
         <a href="fintech-project.html" class="payg-back-button">← Back to Fintech Workflow</a>
@@ -1284,70 +1033,16 @@ Access state does not match expected condition. If the customer still reports re
     </aside>
     <section class="focus-panel">
       <a href="#" class="focus-close">×</a>
-      <section class="card"><div class="card-header"><div><h3>Account Context</h3><p>Account standing and payment readiness signals</p></div><span class="pill warning">Not Verified</span></div><div class="card-body"><div class="data-grid"><div class="field"><span>Account Status</span><strong class="good">Active</strong></div><div class="field"><span>Total Financing</span><strong>GHS 3,300.00</strong></div><div class="field"><span>Amount Paid</span><strong>GHS 620.00 (19.0%)</strong></div><div class="field"><span>Outstanding</span><strong>GHS 2,680.00</strong></div><div class="field"><span>Available Balance</span><strong class="warning">GHS 18.40</strong></div><div class="field"><span>Collection Speed</span><strong class="good">117.0%</strong></div><div class="field"><span>To Get On Track</span><strong class="good">GHS 0.00</strong></div><div class="field"><span>Reference Code</span><strong>ACC-000001-2</strong></div></div><div class="note">Support note: customer reports payment is reflected, but access status still needs verification.</div></div></section>
+      <section class="card"><div class="card-header"><div><h3>Account Overview</h3><p>Check the account balance and repayment progress</p></div><span class="pill warning">Not Verified</span></div><div class="card-body"><div class="data-grid"><div class="field"><span>Account Status</span><strong class="good">Active</strong></div><div class="field"><span>Total Financing</span><strong>GHS 3,300.00</strong></div><div class="field"><span>Amount Paid</span><strong>GHS 620.00 (18.8%)</strong></div><div class="field"><span>Outstanding</span><strong>GHS 2,680.00</strong></div><div class="field"><span>Available Balance</span><strong class="warning">GHS 18.40</strong></div><div class="field"><span title="Illustrative ratio of actual repayments to scheduled repayments; values above 100% indicate payments ahead of schedule.">Repayment Rate</span><strong class="good">117.0% (illustrative)</strong></div><div class="field"><span>Amount to Catch Up</span><strong class="good">GHS 0.00</strong></div><div class="field"><span>Reference Code</span><strong>ACC-000001-2</strong></div></div><div class="note">Support note: customer reports payment is reflected, but access status still needs verification.</div></div></section>
     </section>
   </div>
 
   <div id="view-payment-verification" class="focus-overlay">
     <a href="#" class="focus-backdrop"></a>
     <aside class="focus-sidebar">
-      <div class="brand-with-actions">
-        <input type="checkbox" id="focus-menu-toggle-3" class="sidebar-menu-toggle">
-
-        <div class="brand">
-          <label for="focus-menu-toggle-3" class="brand-mark action-brand-mark" title="Open quick action menu">O</label>
-          <div class="brand-text">
-            <strong>OpsFlow</strong>
-            <span>PAYG Review Demo</span>
-          </div>
-        </div>
-
-        <div class="sidebar-action-menu">
-          <label for="focus-menu-toggle-3" class="sidebar-action-close">×</label>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Devices</div>
-            <div class="quick-menu-grid">
-              <button>Send Credit</button>
-              <button>Send State</button>
-              <button>Direct Swap</button>
-              <button>Mark for return</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Account</div>
-            <div class="quick-menu-grid">
-              <button>Update Info</button>
-              <button>Update Custom Fields</button>
-              <button>Add Product</button>
-              <button>Free Usage</button>
-              <button>Suspend AC</button>
-              <button>Block AC</button>
-              <button>Sell Add-on</button>
-              <button>More Info</button>
-              <button>Sign up Info</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Customer</div>
-            <div class="quick-menu-grid">
-              <button>Add Comment</button>
-              <button>Send SMS</button>
-              <button>Check Eligibility</button>
-              <button>Security Codes</button>
-              <button>Health Insurance</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-note">
-            Demo actions only. No live account, payment, customer, or device changes are performed.
-          </div>
-        </div>
-      </div>
+      <div class="brand"><div class="brand-mark">O</div><div class="brand-text"><strong>OpsFlow</strong><span>PAYG Financial Operations</span></div></div>
       <nav class="side-nav">
-        <a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Context</a><a href="#view-payment-verification" class="active">Payment Verification</a><a href="#view-device-check">Device Check</a><a href="#view-access-reconciliation">Access Reconciliation</a><a href="#view-remedial-review">Remedial Review</a><a href="#view-escalation-trigger">Escalation Trigger</a>
+        <a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Overview</a><a href="#view-payment-verification" class="active">Payment Verification</a><a href="#view-device-check">Device Status</a><a href="#view-access-reconciliation">Access Verification</a><a href="#view-remedial-review">Resolution Actions</a><a href="#view-escalation-trigger">Case Escalation</a>
       </nav>
       <div class="sidebar-back-wrap">
         <a href="fintech-project.html" class="payg-back-button">← Back to Fintech Workflow</a>
@@ -1372,262 +1067,46 @@ Access state does not match expected condition. If the customer still reports re
   <div id="view-device-check" class="focus-overlay">
     <a href="#" class="focus-backdrop"></a>
     <aside class="focus-sidebar">
-      <div class="brand-with-actions">
-        <input type="checkbox" id="focus-menu-toggle-4" class="sidebar-menu-toggle">
-
-        <div class="brand">
-          <label for="focus-menu-toggle-4" class="brand-mark action-brand-mark" title="Open quick action menu">O</label>
-          <div class="brand-text">
-            <strong>OpsFlow</strong>
-            <span>PAYG Review Demo</span>
-          </div>
-        </div>
-
-        <div class="sidebar-action-menu">
-          <label for="focus-menu-toggle-4" class="sidebar-action-close">×</label>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Devices</div>
-            <div class="quick-menu-grid">
-              <button>Send Credit</button>
-              <button>Send State</button>
-              <button>Direct Swap</button>
-              <button>Mark for return</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Account</div>
-            <div class="quick-menu-grid">
-              <button>Update Info</button>
-              <button>Update Custom Fields</button>
-              <button>Add Product</button>
-              <button>Free Usage</button>
-              <button>Suspend AC</button>
-              <button>Block AC</button>
-              <button>Sell Add-on</button>
-              <button>More Info</button>
-              <button>Sign up Info</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Customer</div>
-            <div class="quick-menu-grid">
-              <button>Add Comment</button>
-              <button>Send SMS</button>
-              <button>Check Eligibility</button>
-              <button>Security Codes</button>
-              <button>Health Insurance</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-note">
-            Demo actions only. No live account, payment, customer, or device changes are performed.
-          </div>
-        </div>
-      </div>
-      <nav class="side-nav"><a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Context</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check" class="active">Device Check</a><a href="#view-access-reconciliation">Access Reconciliation</a><a href="#view-remedial-review">Remedial Review</a><a href="#view-escalation-trigger">Escalation Trigger</a></nav>
+      <div class="brand"><div class="brand-mark">O</div><div class="brand-text"><strong>OpsFlow</strong><span>PAYG Financial Operations</span></div></div>
+      <nav class="side-nav"><a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Overview</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check" class="active">Device Status</a><a href="#view-access-reconciliation">Access Verification</a><a href="#view-remedial-review">Resolution Actions</a><a href="#view-escalation-trigger">Case Escalation</a></nav>
     </aside>
-    <section class="focus-panel"><a href="#" class="focus-close">×</a><section class="card"><div class="card-header"><div><h3>Device & Communication Check</h3><p>Activation, credit timing, and communication signals</p></div></div><div class="card-body"><div class="data-grid"><div class="field"><span>Device Record</span><strong>Demo PAYG Device 001</strong></div><div class="field"><span>Communication State</span><strong class="good">Activated</strong></div><div class="field"><span>Last Credits Sent</span><strong>1</strong></div><div class="field"><span>Credit Sent Date</span><strong>27/05/2026 03:55:35</strong></div><div class="field"><span>Device IMEI</span><strong>IMEI-000000000000</strong></div><div class="field"><span>Tamper Alert Review</span><strong class="good">No active alert shown</strong></div></div></div></section></section>
+    <section class="focus-panel"><a href="#" class="focus-close">×</a><section class="card"><div class="card-header"><div><h3>Device Status</h3><p>Check device connection and last credit update</p></div></div><div class="card-body"><div class="data-grid"><div class="field"><span>Device Record</span><strong>Demo PAYG Device 001</strong></div><div class="field"><span>Device Connectivity</span><strong>Not verified</strong></div><div class="field"><span>Last Credit Issued</span><strong>1 day (sample)</strong></div><div class="field"><span>Last Credit Date</span><strong>27/05/2026 03:55:35</strong></div><div class="field"><span>Device IMEI</span><strong>SYN-IMEI-000000000000000</strong></div><div class="field"><span>Tamper Alert Review</span><strong class="good">No active alert shown</strong></div></div></div></section></section>
   </div>
 
   <div id="view-access-reconciliation" class="focus-overlay">
     <a href="#" class="focus-backdrop"></a>
     <aside class="focus-sidebar">
-      <div class="brand-with-actions">
-        <input type="checkbox" id="focus-menu-toggle-5" class="sidebar-menu-toggle">
-
-        <div class="brand">
-          <label for="focus-menu-toggle-5" class="brand-mark action-brand-mark" title="Open quick action menu">O</label>
-          <div class="brand-text">
-            <strong>OpsFlow</strong>
-            <span>PAYG Review Demo</span>
-          </div>
-        </div>
-
-        <div class="sidebar-action-menu">
-          <label for="focus-menu-toggle-5" class="sidebar-action-close">×</label>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Devices</div>
-            <div class="quick-menu-grid">
-              <button>Send Credit</button>
-              <button>Send State</button>
-              <button>Direct Swap</button>
-              <button>Mark for return</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Account</div>
-            <div class="quick-menu-grid">
-              <button>Update Info</button>
-              <button>Update Custom Fields</button>
-              <button>Add Product</button>
-              <button>Free Usage</button>
-              <button>Suspend AC</button>
-              <button>Block AC</button>
-              <button>Sell Add-on</button>
-              <button>More Info</button>
-              <button>Sign up Info</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Customer</div>
-            <div class="quick-menu-grid">
-              <button>Add Comment</button>
-              <button>Send SMS</button>
-              <button>Check Eligibility</button>
-              <button>Security Codes</button>
-              <button>Health Insurance</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-note">
-            Demo actions only. No live account, payment, customer, or device changes are performed.
-          </div>
-        </div>
-      </div>
-      <nav class="side-nav"><a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Context</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check">Device Check</a><a href="#view-access-reconciliation" class="active">Access Reconciliation</a><a href="#view-remedial-review">Remedial Review</a><a href="#view-escalation-trigger">Escalation Trigger</a></nav>
+      <div class="brand"><div class="brand-mark">O</div><div class="brand-text"><strong>OpsFlow</strong><span>PAYG Financial Operations</span></div></div>
+      <nav class="side-nav"><a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Overview</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check">Device Status</a><a href="#view-access-reconciliation" class="active">Access Verification</a><a href="#view-remedial-review">Resolution Actions</a><a href="#view-escalation-trigger">Case Escalation</a></nav>
     </aside>
-    <section class="focus-panel"><a href="#" class="focus-close">×</a><section class="card"><div class="card-header"><div><h3>Access State Reconciliation</h3><p>Expected access compared with actual access</p></div></div><div class="card-body status-list"><div class="status-row"><strong>Enrollment State</strong><span>Enrolled</span></div><div class="status-row"><strong>Expected State</strong><span>Unlocked</span></div><div class="status-row"><strong>Actual State</strong><span>Locked</span></div><div class="status-row"><strong>Last System Check</strong><span>27 May 2026 15:01</span></div><div class="action-box">Access state matches expected condition. If customer still reports restriction, refresh account status and review device communication context.</div></div></section></section>
+    <section class="focus-panel"><a href="#" class="focus-close">×</a><section class="card"><div class="card-header"><div><h3>Access Verification</h3><p>Expected access compared with actual access</p></div></div><div class="card-body status-list"><div class="status-row"><strong>Enrollment State</strong><span>Enrolled</span></div><div class="status-row"><strong>Expected Access</strong><span>Unlocked</span></div><div class="status-row"><strong>Actual Access</strong><span>Locked</span></div><div class="status-row"><strong>Last System Check</strong><span>27 May 2026 15:01</span></div><div class="action-box">Access state matches expected condition. If customer still reports restriction, refresh account status and review device communication context.</div></div></section></section>
   </div>
 
   <div id="view-remedial-review" class="focus-overlay">
     <a href="#" class="focus-backdrop"></a>
     <aside class="focus-sidebar">
-      <div class="brand-with-actions">
-        <input type="checkbox" id="focus-menu-toggle-6" class="sidebar-menu-toggle">
-
-        <div class="brand">
-          <label for="focus-menu-toggle-6" class="brand-mark action-brand-mark" title="Open quick action menu">O</label>
-          <div class="brand-text">
-            <strong>OpsFlow</strong>
-            <span>PAYG Review Demo</span>
-          </div>
-        </div>
-
-        <div class="sidebar-action-menu">
-          <label for="focus-menu-toggle-6" class="sidebar-action-close">×</label>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Devices</div>
-            <div class="quick-menu-grid">
-              <button>Send Credit</button>
-              <button>Send State</button>
-              <button>Direct Swap</button>
-              <button>Mark for return</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Account</div>
-            <div class="quick-menu-grid">
-              <button>Update Info</button>
-              <button>Update Custom Fields</button>
-              <button>Add Product</button>
-              <button>Free Usage</button>
-              <button>Suspend AC</button>
-              <button>Block AC</button>
-              <button>Sell Add-on</button>
-              <button>More Info</button>
-              <button>Sign up Info</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Customer</div>
-            <div class="quick-menu-grid">
-              <button>Add Comment</button>
-              <button>Send SMS</button>
-              <button>Check Eligibility</button>
-              <button>Security Codes</button>
-              <button>Health Insurance</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-note">
-            Demo actions only. No live account, payment, customer, or device changes are performed.
-          </div>
-        </div>
-      </div>
-      <nav class="side-nav"><a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Context</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check">Device Check</a><a href="#view-access-reconciliation">Access Reconciliation</a><a href="#view-remedial-review" class="active">Remedial Review</a><a href="#view-escalation-trigger">Escalation Trigger</a></nav>
+      <div class="brand"><div class="brand-mark">O</div><div class="brand-text"><strong>OpsFlow</strong><span>PAYG Financial Operations</span></div></div>
+      <nav class="side-nav"><a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Overview</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check">Device Status</a><a href="#view-access-reconciliation">Access Verification</a><a href="#view-remedial-review" class="active">Resolution Actions</a><a href="#view-escalation-trigger">Case Escalation</a></nav>
     </aside>
-    <section class="focus-panel"><a href="#" class="focus-close">×</a><section class="card"><div class="card-header"><div><h3>Remedial Review</h3><p>Refresh, transfer, refund, or direct resolution options</p></div></div><div class="card-body"><div class="data-grid"><div class="field"><span>Account Refresh</span><strong>Sync available credits</strong></div><div class="field"><span>Transfer Review</span><strong><a href="#payment-modal">Open transfer context</a></strong></div><div class="field"><span>Refund Review</span><strong><a href="#payment-modal-refund">Open refund form</a></strong></div><div class="field"><span>Direct Resolution</span><strong>Notify customer access is correct</strong></div></div></div></section></section>
+    <section class="focus-panel"><a href="#" class="focus-close">×</a><section class="card"><div class="card-header"><div><h3>Resolution Actions</h3><p>Review available actions based on the account and payment records.</p></div></div><div class="card-body"><div class="data-grid"><div class="field"><span>Account Refresh</span><strong>Sync available credits</strong></div><div class="field"><span>Transfer Review</span><strong><a href="#payment-modal">Open transfer context</a></strong></div><div class="field"><span>Refund Review</span><strong><a href="#payment-modal-refund">Open refund form</a></strong></div><div class="field"><span>Direct Resolution</span><strong>Confirm access before notifying customer</strong></div></div></div></section></section>
   </div>
 
   <div id="view-escalation-trigger" class="focus-overlay">
     <a href="#" class="focus-backdrop"></a>
     <aside class="focus-sidebar">
-      <div class="brand-with-actions">
-        <input type="checkbox" id="focus-menu-toggle-7" class="sidebar-menu-toggle">
-
-        <div class="brand">
-          <label for="focus-menu-toggle-7" class="brand-mark action-brand-mark" title="Open quick action menu">O</label>
-          <div class="brand-text">
-            <strong>OpsFlow</strong>
-            <span>PAYG Review Demo</span>
-          </div>
-        </div>
-
-        <div class="sidebar-action-menu">
-          <label for="focus-menu-toggle-7" class="sidebar-action-close">×</label>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Devices</div>
-            <div class="quick-menu-grid">
-              <button>Send Credit</button>
-              <button>Send State</button>
-              <button>Direct Swap</button>
-              <button>Mark for return</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Account</div>
-            <div class="quick-menu-grid">
-              <button>Update Info</button>
-              <button>Update Custom Fields</button>
-              <button>Add Product</button>
-              <button>Free Usage</button>
-              <button>Suspend AC</button>
-              <button>Block AC</button>
-              <button>Sell Add-on</button>
-              <button>More Info</button>
-              <button>Sign up Info</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-group">
-            <div class="quick-menu-title">Customer</div>
-            <div class="quick-menu-grid">
-              <button>Add Comment</button>
-              <button>Send SMS</button>
-              <button>Check Eligibility</button>
-              <button>Security Codes</button>
-              <button>Health Insurance</button>
-            </div>
-          </div>
-
-          <div class="quick-menu-note">
-            Demo actions only. No live account, payment, customer, or device changes are performed.
-          </div>
-        </div>
-      </div>
-      <nav class="side-nav"><a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Context</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check">Device Check</a><a href="#view-access-reconciliation">Access Reconciliation</a><a href="#view-remedial-review">Remedial Review</a><a href="#view-escalation-trigger" class="active">Escalation Trigger</a></nav>
+      <div class="brand"><div class="brand-mark">O</div><div class="brand-text"><strong>OpsFlow</strong><span>PAYG Financial Operations</span></div></div>
+      <nav class="side-nav"><a href="#view-case-workspace">Case Workspace</a><a href="#view-account-context">Account Overview</a><a href="#view-payment-verification">Payment Verification</a><a href="#view-device-check">Device Status</a><a href="#view-access-reconciliation">Access Verification</a><a href="#view-remedial-review">Resolution Actions</a><a href="#view-escalation-trigger" class="active">Case Escalation</a></nav>
     </aside>
-    <section class="focus-panel"><a href="#" class="focus-close">×</a><section class="card"><div class="card-header"><div><h3>Escalation Trigger</h3><p>When the case should move beyond direct support</p></div></div><div class="card-body"><div class="action-box">Escalate only if there is persistent access mismatch, unclear receipt status, payment allocation issue, or technical condition that cannot be resolved after verification.</div><div class="note">Escalation context should include account status, payment receipt, payment timestamp, access state, device communication signal, and customer report.</div></div></section></section>
+    <section class="focus-panel"><a href="#" class="focus-close">×</a><section class="card"><div class="card-header"><div><h3>Case Escalation</h3><p>When to ask another team for help</p></div></div><div class="card-body"><div class="action-box">Escalate only if there is persistent access mismatch, unclear receipt status, payment allocation issue, or technical condition that cannot be resolved after verification.</div><div class="note">Escalation context should include account status, payment receipt, payment timestamp, access state, device communication signal, and customer report.</div></div></section></section>
   </div>
 
   <div id="payment-modal" class="modal-overlay">
     <div class="modal-card">
       <div class="modal-header"><span>Payment Review Details</span><a href="#">×</a></div>
       <div class="modal-body">
-        <div class="modal-section"><h4>Payment Details</h4><div class="modal-grid"><div class="field"><span>Paid By</span><strong>0000000000</strong></div><div class="field"><span>Payment Phone</span><strong>0000000000</strong></div><div class="field"><span>Status</span><strong>NotTransferred</strong></div><div class="field"><span>Amount</span><strong>GHS 15.20</strong></div><div class="field"><span>Account Number</span><strong>ACC-000001-2</strong></div><div class="field"><span>Receipt Number</span><strong>SAMPLE-820938</strong></div><div class="field"><span>Date Created</span><strong>2026-05-27 03:55:33</strong></div><div class="field"><span>Payment Date</span><strong>2026-05-27 03:55:10</strong></div></div></div>
+        <div class="modal-section"><h4>Payment Details</h4><div class="modal-grid"><div class="field"><span>Paid By</span><strong>0000000000</strong></div><div class="field"><span>Payment Phone</span><strong>0000000000</strong></div><div class="field"><span>Status</span><strong>Allocated to account</strong></div><div class="field"><span>Amount</span><strong>GHS 15.20</strong></div><div class="field"><span>Account Number</span><strong>ACC-000001-2</strong></div><div class="field"><span>Receipt Number</span><strong>SAMPLE-820938</strong></div><div class="field"><span>Date Created</span><strong>2026-05-27 03:55:33</strong></div><div class="field"><span>Payment Date</span><strong>2026-05-27 03:55:10</strong></div></div></div>
         <div class="modal-section"><h4>Linked Account Item</h4><div class="modal-grid"><div class="field"><span>Account Item Number</span><strong>ACC-000001-2</strong></div><div class="field"><span>Item Type</span><strong>Financing Account</strong></div><div class="field"><span>Amount Applied</span><strong>GHS 15.20</strong></div><div class="field"><span>Description</span><strong>Payment matched to the account using the reference provided.</strong></div></div></div>
-        <div class="modal-actions"><a href="#payment-modal-refund" class="modal-btn">Review Refund</a><button class="modal-btn secondary">Review Transfer</button></div>
+        <div class="modal-actions"><a href="#payment-modal-refund" class="modal-btn">Review Refund</a><a href="#transfer-review" class="modal-btn secondary">Review Transfer</a></div>
       </div>
     </div>
   </div>
@@ -1636,10 +1115,55 @@ Access state does not match expected condition. If the customer still reports re
     <div class="modal-card">
       <div class="modal-header"><span>Refund Review</span><a href="#">×</a></div>
       <div class="modal-body">
-        <div class="modal-section"><h4>Refund Context</h4><div class="modal-grid"><div class="field"><span>Receipt Number</span><strong>SAMPLE-820938</strong></div><div class="field"><span>Maximum Review Amount</span><strong>GHS 15.20</strong></div><div class="field"><span>Account Number</span><strong>ACC-000001-2</strong></div><div class="field"><span>Payment Status</span><strong>NotTransferred</strong></div></div></div>
-        <div class="refund-form"><label>Max Amount</label><strong>GHS 15.20</strong><label>Amount</label><input type="text" value="GHS 0.00"><label>Review Notes</label><textarea></textarea><button class="submit-btn">Submit Review</button></div>
+        <div class="modal-section"><h4>Refund Context</h4><div class="modal-grid"><div class="field"><span>Receipt Number</span><strong>SAMPLE-820938</strong></div><div class="field"><span>Maximum Review Amount</span><strong>GHS 15.20</strong></div><div class="field"><span>Account Number</span><strong>ACC-000001-2</strong></div><div class="field"><span>Payment Status</span><strong>Allocated to account</strong></div></div></div>
+        <form class="refund-form" id="refund-review-form"><label for="refund-amount">Amount (GHS)</label><input id="refund-amount" type="number" min="0.01" max="15.20" step="0.01" required><label for="refund-notes">Review Notes</label><textarea id="refund-notes" required></textarea><button class="submit-btn" type="submit">Record simulated review</button><p id="refund-result" role="status" style="grid-column:1/-1"></p></form>
       </div>
     </div>
   </div>
-</body>
-</html>
+<div id="transfer-review" class="modal-overlay"><div class="modal-card"><div class="modal-header"><span>Transfer Assessment</span><a href="#payment-modal">×</a></div><div class="modal-body"><p>This sample payment is already allocated to the demo account. No transfer is justified without evidence of incorrect allocation. No funds are moved.</p><p id="transfer-receipt"></p><a href="#payment-modal" class="modal-btn">Return to payment</a></div></div></div>
+<div id="refresh-review" class="modal-overlay"><div class="modal-card"><div class="modal-header"><span>Account Refresh Review</span><a href="#view-remedial-review">×</a></div><div class="modal-body"><p id="refresh-context"></p><p>No account or device changes are performed.</p></div></div></div><div id="guidance-review" class="modal-overlay"><div class="modal-card"><div class="modal-header"><span>Customer Guidance</span><a href="#view-remedial-review">×</a></div><div class="modal-body"><p id="guidance-context"></p></div></div></div><script>
+const cases=[
+ {name:'John Doe',title:'Payment received, device locked', complaint:'I paid GHS 30 but my device is still locked.', paid:620,total:3300,due:25,balance:30,scheduled:600,amounts:[30,25,25],expected:'Unlocked',actual:'Locked',connect:'Device last updated before payment',answer:'refresh',reason:'The payment is on the correct account and is enough to unlock the device. Refresh the account and check whether the device unlocks.',next:'Ask for further help if the device remains locked after the refresh.'},
+ {name:'Jane Doe',title:'Payment not reflected',complaint:'I paid GHS 50 but my balance has not changed.',paid:450,total:2400,due:25,balance:0,scheduled:475,amounts:[50,25,25],expected:'Locked',actual:'Locked',connect:'Online at last check',answer:'transfer',reason:'The receipt shows that the money went to another account. Confirm who made the payment before requesting a transfer.',next:'Escalate if ownership cannot be verified or transfer approval is required.'},
+ {name:'Alex Smith',title:'Duplicate payment',complaint:'I intended to pay GHS 40 once, but paid twice. Can I get one payment back?',paid:880,total:3600,due:25,balance:80,scheduled:840,amounts:[40,40,25],expected:'Unlocked',actual:'Unlocked',connect:'Online at last check',answer:'refund',reason:'There are two separate payments of GHS 40. Check whether one can be refunded and request approval.',next:'Escalate if refund eligibility or approval cannot be established.'},
+ {name:'Sam Taylor',title:'Insufficient payment',complaint:'I paid GHS 10. Why is my device still locked?',paid:310,total:1800,due:25,balance:10,scheduled:325,amounts:[10,25,25],expected:'Locked',actual:'Locked',connect:'Online at last check',answer:'explain',reason:'The customer needs GHS 25 to unlock the device but has only GHS 10 available. Explain that GHS 15 more is needed.',next:'No escalation indicated unless new evidence emerges.'}
+];
+const actions={refresh:'Refresh account and check device access',transfer:'Check whether payment went to the wrong account',refund:'Check whether a refund is appropriate',explain:'Explain how much more the customer needs to pay',escalate:'Escalate for further investigation'};
+let current=0, records=[], selected=null, decision='';
+const $=(q)=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)], money=n=>'GHS '+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}), account=()=> 'ACC-00'+(current+1);
+function fields(root,values){root.querySelectorAll('.field').forEach(f=>{const k=f.querySelector('span')?.textContent.trim(),v=f.querySelector('strong');if(v&&Object.hasOwn(values,k)){v.textContent=values[k];v.classList.remove('good','warning');}})}
+function cards(title){return all('.card').filter(x=>x.querySelector('h3')?.textContent===title)}
+function note(){const c=cases[current];return decision? (decision===c.answer?'Appropriate next step selected: '+actions[decision]+'. '+c.reason+' '+c.next+' No live action performed.':'Review incomplete. Selected action: '+actions[decision]+'. Reassess evidence before proceeding.'):'Customer report recorded. Investigation pending; no resolution selected.'}
+function feedback(){const c=cases[current];all('.decision-select').forEach(x=>x.value=decision);all('.decision-feedback').forEach(x=>{x.textContent=!decision?'Choose an action after reviewing the evidence.':decision===c.answer?'Appropriate next step. '+c.reason+' '+c.next:'Not the best initial action for this case. Check which account received the payment, how much is available and whether the device should be unlocked. Then try again.';});$('#case-status').textContent=decision===c.answer?'Action identified · Case remains open': 'Under investigation';cards('Case Note Preview').forEach(x=>x.querySelector('.action-box').textContent=note());}
+function updateReview(r){selected=r;const c=cases[current];fields($('#payment-modal'),{'Paid By':c.name,'Payment Phone':'Synthetic channel','Status':r.account===account()?'Allocated to reviewed account':'Allocated to another account','Amount':money(r.amount),'Account Number':r.account,'Receipt Number':r.id,'Date Created':r.date,'Payment Date':r.date,'Account Item Number':r.account,'Amount Applied':money(r.amount),'Description':'Receipt allocation record: '+r.account});fields($('#payment-modal-refund'),{'Receipt Number':r.id,'Maximum Review Amount':money(r.amount),'Account Number':r.account,'Payment Status':r.account===account()?'Allocated':'Different account'});$('#refund-amount').max=r.amount;$('#refund-review-form').reset();$('#refund-result').textContent='';$('#transfer-review .modal-body p').textContent=r.account===account()?'Receipt is already allocated to the reviewed account. Transfer is not supported by this record.':'Receipt is allocated to another fictional account. Verify ownership and authorization before considering transfer.';$('#transfer-receipt').textContent=r.id+' | '+money(r.amount);}
+function loadCase(i){current=i;decision='';const c=cases[i];records=c.amounts.map((amount,j)=>({amount,id:'TXN-'+String(i*3+j+1).padStart(3,'0'),date:'2026-05-'+(27-(i===2&&j===1?0:j))+' '+(j===0?'14:05:00':j===1?'14:03:00':'09:00:00'),account:i===1&&j===0?'ACC-099':account()}));const r=records[0];$('#scenario').value=String(i);$('.customer-summary h2').textContent=c.name;$('.customer-summary p').textContent='Customer Ref: CUS-00'+(i+1)+' · Account Record: '+account();$('#complaint').textContent=c.complaint;$('#active-case').textContent='CASE-00'+(i+1)+' · '+c.name+' · '+c.title;$('.summary-status').innerHTML='<span class="pill warning">Review pending</span><span class="pill good">Synthetic records</span>';cards('Account Overview').forEach(x=>{fields(x,{'Account Status':'Active','Total Financing':money(c.total),'Amount Paid':money(c.paid)+' ('+(100*c.paid/c.total).toFixed(1)+'%)','Outstanding':money(c.total-c.paid),'Available Balance':money(c.balance),'Repayment Rate':(100*c.paid/c.scheduled).toFixed(1)+'%','Amount to Catch Up':money(Math.max(0,c.scheduled-c.paid)),'Reference Code':account()});x.querySelector('.note').textContent='Amount needed to unlock: '+money(c.due)+'. Total payments due so far: '+money(c.scheduled)+'.';});cards('Payment Verification').forEach(x=>{fields(x,{'Amount':money(r.amount),'Date Received':r.date,'Receipt':r.id,'Paid By':c.name});x.querySelector('tbody').innerHTML=records.map(t=>`<tr><td>${t.date}</td><td>Synthetic</td><td>${c.name}</td><td>${t.amount.toFixed(2)}</td><td><a href="#payment-modal" data-receipt="${t.id}">${t.id}</a></td></tr>`).join('');x.querySelector('.payment-toggle').checked=false;});cards('Device Status').forEach(x=>fields(x,{'Device Record':'PAYG Device 00'+(i+1),'Device Connectivity':c.connect,'Last Credit Issued':i===1?'Prior payment':money(c.balance)+' available credit','Last Credit Date':i===1?'2026-05-26':'2026-05-27','Device IMEI':'SYN-IMEI-00'+(i+1),'Tamper Alert Review':'No active alert shown'}));cards('Access Verification').forEach(x=>{const vals={'Enrollment State':'Enrolled','Expected Access':c.expected,'Actual Access':c.actual,'Last System Check':'2026-05-27 15:01'};x.querySelectorAll('.status-row').forEach(y=>y.querySelector('span').textContent=vals[y.querySelector('strong').textContent]);x.querySelector('.action-box').textContent='Check whether the device is locked or unlocked as it should be, based on the payment records.';});$('.history-list').innerHTML=records.map(t=>`<div class="history-item"><strong>Payment receipt · ${money(t.amount)}</strong><span>${t.date} · ${t.account}</span></div>`).join('');$('#refresh-context').textContent='Available balance: '+money(c.balance)+'. Expected access: '+c.expected+'. Actual access: '+c.actual+'. Check these records before requesting a refresh.';$('#guidance-context').textContent='Amount needed to unlock: '+money(c.due)+'. Available balance: '+money(c.balance)+'. Additional amount needed: '+money(Math.max(0,c.due-c.balance))+'.';updateReview(r);feedback();}
+const actionTools = `<div class="data-grid"><div class="field"><span>Account Refresh</span><strong><a href="#refresh-review">Review account refresh</a></strong><p>Check whether updating account records may restore access.</p></div><div class="field"><span>Payment Transfer</span><strong><a href="#transfer-review">Review payment allocation</a></strong><p>Check whether the payment went to another account.</p></div><div class="field"><span>Refund Review</span><strong><a href="#payment-modal-refund">Review refund request</a></strong><p>Check the receipt and amount before requesting approval.</p></div><div class="field"><span>Customer Guidance</span><strong><a href="#guidance-review">Review account requirements</a></strong><p>Explain the account status and next steps.</p></div></div><p><a href="#view-case-workspace">Record your decision in Case Workspace</a></p>`;
+cards('Resolution Actions').forEach(x=>x.querySelector('.card-body').innerHTML=actionTools);
+$('#view-case-workspace .focus-panel').insertAdjacentHTML('beforeend',`<section class="card"><div class="card-header"><div><h3>Case Resolution</h3><p>Choose an action after reviewing the records.</p></div></div><div class="card-body"><label for="case-decision">Proposed action</label><select id="case-decision" class="decision-select"><option value="">Select an action</option>${Object.entries(actions).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button type="button" class="submit-btn assess">Review decision</button><p class="decision-feedback" role="status"></p><p id="case-status">Under investigation</p></div></section><section class="card"><div class="card-header"><h3>Case Note Preview</h3></div><div class="card-body"><div class="action-box"></div></div></section>`);
+$('#scenario').addEventListener('change',e=>loadCase(Number(e.target.value)));$('#reset-case').addEventListener('click',()=>{loadCase(current);$('#case-decision').value='';feedback();$('#reset-status').textContent='Case reset successfully. Previous decision and review cleared.';});
+$('#scenario').addEventListener('change',()=>{$('#reset-status').textContent='';});
+$('#case-decision').addEventListener('change',()=>{$('#reset-status').textContent='';});document.addEventListener('click',e=>{const a=e.target.closest('[data-receipt]');if(a)updateReview(records.find(r=>r.id===a.dataset.receipt));const b=e.target.closest('.assess');if(b){decision=b.parentElement.querySelector('select').value;feedback();}});$('#refund-review-form').addEventListener('submit',e=>{e.preventDefault();if(e.target.reportValidity())$('#refund-result').textContent='Review recorded for '+selected.id+'. No refund issued. Eligibility and approval remain pending.';});loadCase(0);
+
+// Keep a separate stack of in-app windows, including receipt and review dialogs.
+(()=>{const valid=h=>{const el=h&&document.getElementById(h.slice(1));return !!(el&&el.matches('.focus-overlay,.modal-overlay'));};let active=valid(location.hash)?location.hash:'';let stack=[];let returning=false;
+function sync(){document.querySelectorAll('.panel-back').forEach(b=>b.disabled=!active);}
+function back(){const dest=stack.pop()||'';returning=true;location.hash=dest||'#';if(!active||active===dest)returning=false;}
+document.querySelectorAll('.focus-panel').forEach(p=>{const close=p.querySelector('.focus-close');if(!close)return;const bar=document.createElement('div');bar.className='panel-toolbar';bar.innerHTML='<button type="button" class="panel-back">← Back</button>';p.prepend(bar);bar.append(close);close.setAttribute('aria-label','Close to dashboard');});
+document.querySelectorAll('.modal-header').forEach(h=>{const b=document.createElement('button');b.type='button';b.className='panel-back';b.textContent='← Back';h.prepend(b);});
+document.addEventListener('click',e=>{if(e.target.closest('.panel-back')){e.preventDefault();back();return;}const a=e.target.closest('a');if(a&&(a.matches('.focus-close,.focus-backdrop')||a.closest('.modal-header'))){e.preventDefault();stack=[];returning=true;location.hash='#';}});
+window.addEventListener('hashchange',()=>{const next=valid(location.hash)?location.hash:'';if(next!==active){if(!returning){if(next)stack.push(active);else stack=[];}active=next;}returning=false;sync();});sync();})();
+
+// Presentation only: refresh visual indicators from the selected case data.
+function refinePresentation(){const c=cases[current];document.querySelector('.customer-avatar').textContent=c.name.split(' ').map(x=>x[0]).join('');cards('Account Overview').forEach(card=>{card.classList.add('compact-account');});cards('Access Verification').forEach(card=>{card.querySelectorAll('.status-row span').forEach(v=>{v.classList.toggle('access-open',v.textContent==='Unlocked');v.classList.toggle('access-locked',v.textContent==='Locked');});let indicator=card.querySelector('.access-indicator');if(!indicator){indicator=document.createElement('p');indicator.className='access-indicator';card.querySelector('.action-box').before(indicator);}indicator.classList.toggle('mismatch',c.expected!==c.actual);indicator.textContent=c.expected!==c.actual?'Access mismatch detected':'Expected and actual access match';});}
+const iconPaths=['M3 7h18v13H3z M8 7V4h8v3 M3 12h18','M3 3h18v18H3z M3 9h18 M10 9v12','M3 5h18v14H3z M3 10h18 M7 15h3','M7 3h10v18H7z M11 17h2','M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6z M8 12l3 3 5-6','M4 7h16 M4 17h16 M8 4v6 M16 14v6','M6 18L18 6 M8 6h10v10'];
+refinePresentation();document.querySelector('#scenario').addEventListener('change',refinePresentation);document.querySelector('#reset-case').addEventListener('click',refinePresentation);
+
+// Highlight the current investigation section; keep its parent active in receipt dialogs.
+(()=>{let section='';function highlight(){const hash=location.hash; if(hash.startsWith('#view-'))section=hash;else if(!hash||hash==='#')section='';document.querySelectorAll('.side-nav a').forEach(a=>{const on=a.getAttribute('href')===section;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}window.addEventListener('hashchange',highlight);highlight();})();
+
+// Apply shared customer identity styling after each scenario or receipt update.
+function workspaceIdentity(){const c=cases[current];$('#workspace-name').textContent=c.name;$('#workspace-initials').textContent=c.name.split(' ').map(n=>n[0]).join('');$('#workspace-reference').textContent='CASE-00'+(current+1)+' · CUS-00'+(current+1);all('.field strong, tbody td').forEach(el=>el.classList.toggle('customer-name-accent',el.textContent.trim()===c.name));const active=$('#active-case');active.replaceChildren(document.createTextNode('CASE-00'+(current+1)+' · '));const name=document.createElement('span');name.className='customer-name-accent';name.textContent=c.name;active.append(name,document.createTextNode(' · '+c.title));}
+all('.workspace-links a').forEach((a,i)=>{a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+iconPaths[i+1]+'"/></svg>');});
+const originalUpdateReview=updateReview;updateReview=function(r){originalUpdateReview(r);workspaceIdentity();};
+$('#scenario').addEventListener('change',workspaceIdentity);$('#reset-case').addEventListener('click',workspaceIdentity);workspaceIdentity();
+</script></body></html>
